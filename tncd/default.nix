@@ -9,14 +9,14 @@
 #  APT/RPM repos serve the Go line since v2.0.0.)
 buildGoModule rec {
   pname = "tncd";
-  version = "2.1.0";
+  version = "unstable-2026-11-28";
 
-  # The stable release tag, not the development tree.
+  # tncd main, until the next release: carries the L2 REJ ordering fix.
   src = fetchFromGitHub {
     owner = "ben-kuhn";
     repo = "tncd";
-    rev = "v2.1.0";
-    hash = "sha256-quTSJP9KLOw3zNJpsVVDAspTMnAhLx1NXvMQTH0T6hM=";
+    rev = "963ec2fa6720cf8846a58f291152eff75429ddab"; # main, until the next release
+    hash = "sha256-N0smaNDY6VwEm3z6wCiS0Kg17ZffQNAkl9p97kGkgP4=";
   };
 
   # go.mod is unchanged since the tncd-go dev package; same vendorHash.
