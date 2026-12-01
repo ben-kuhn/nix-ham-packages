@@ -30,6 +30,16 @@
       "source": "hosted",
       "version": "2.7.0"
     },
+    "asn1lib": {
+      "dependency": "transitive",
+      "description": {
+        "name": "asn1lib",
+        "sha256": "ee77cac69a65f809e24c902f68c0e7c733312d301b367cc698cc3aed8b6c884a",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "1.6.9"
+    },
     "async": {
       "dependency": "transitive",
       "description": {
@@ -108,6 +118,16 @@
       },
       "source": "hosted",
       "version": "4.4.1"
+    },
+    "basic_utils": {
+      "dependency": "transitive",
+      "description": {
+        "name": "basic_utils",
+        "sha256": "548047bef0b3b697be19fa62f46de54d99c9019a69fb7db92c69e19d87f633c7",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "5.8.2"
     },
     "bluez": {
       "dependency": "direct main",
@@ -208,6 +228,16 @@
       },
       "source": "hosted",
       "version": "2.1.0"
+    },
+    "convert": {
+      "dependency": "transitive",
+      "description": {
+        "name": "convert",
+        "sha256": "b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "3.1.2"
     },
     "cross_file": {
       "dependency": "transitive",
@@ -317,6 +347,36 @@
       },
       "source": "hosted",
       "version": "0.3.3"
+    },
+    "encrypter_plus": {
+      "dependency": "transitive",
+      "description": {
+        "name": "encrypter_plus",
+        "sha256": "6f6f3c73e26058af4fd138369a928ccae667e45d254cf6ded6301a2d99551a67",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "5.1.0"
+    },
+    "enough_convert": {
+      "dependency": "transitive",
+      "description": {
+        "name": "enough_convert",
+        "sha256": "65bff24436f4da878435e80ba24a6f762870751a6f5fd4ea51cdec232d90a936",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "1.7.1"
+    },
+    "enough_mail": {
+      "dependency": "direct main",
+      "description": {
+        "name": "enough_mail",
+        "sha256": "ed4a4ff39f656ccef5c37ead24eb32dc0a81f6d84d72aa2d705cc9b036ddb423",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "3.0.0"
     },
     "es_compression": {
       "dependency": "direct main",
@@ -468,11 +528,11 @@
       "dependency": "direct main",
       "description": {
         "name": "flutter_blue_plus",
-        "sha256": "13e09b4a1bf017e73be75a085039edb9b245d113dba3b69f0e787fac8a346389",
+        "sha256": "0a260c5912c90e29f941fc3f7864228da533e98044845b994aaf6c60abe46127",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "2.3.15"
+      "version": "2.3.16"
     },
     "flutter_blue_plus_android": {
       "dependency": "transitive",
@@ -498,11 +558,11 @@
       "dependency": "transitive",
       "description": {
         "name": "flutter_blue_plus_linux",
-        "sha256": "75ae13ef2ed7c06247a1b255320616da7f220bc136b2b7382ad50379752102c3",
+        "sha256": "6ea1ea5363079c3de064521e6f82d72a334fd55612a52a5987ac0fa6da1b4a8b",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "9.0.5"
+      "version": "9.0.6"
     },
     "flutter_blue_plus_platform_interface": {
       "dependency": "transitive",
@@ -765,11 +825,11 @@
       "dependency": "transitive",
       "description": {
         "name": "geolocator_apple",
-        "sha256": "a1e177f3081089724f2095856aeb96eb8d7d1c59e425aed8dd4de7aa2c11ab66",
+        "sha256": "b19444110277c42f9783eb59bf475ab63758d8d4240710244905f545b957b2c5",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "2.4.3"
+      "version": "2.4.4"
     },
     "geolocator_linux": {
       "dependency": "transitive",
@@ -1275,11 +1335,11 @@
       "dependency": "transitive",
       "description": {
         "name": "permission_handler_platform_interface",
-        "sha256": "ed86a61c190258fdd65de395ea0632822e3415c1faec38eae0c31b479c28a531",
+        "sha256": "5aee1ba1f56fc57a221e13ae3d8bf18084d56ecd6cc4d2db341799da8b26cd52",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.4.1"
+      "version": "4.5.0"
     },
     "permission_handler_windows": {
       "dependency": "transitive",
@@ -1321,6 +1381,16 @@
       "source": "hosted",
       "version": "2.1.8"
     },
+    "pointycastle": {
+      "dependency": "transitive",
+      "description": {
+        "name": "pointycastle",
+        "sha256": "92aa3841d083cc4b0f4709b5c74fd6409a3e6ba833ffc7dc6a8fee096366acf5",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "4.0.0"
+    },
     "posix": {
       "dependency": "transitive",
       "description": {
@@ -1345,11 +1415,11 @@
       "dependency": "transitive",
       "description": {
         "name": "proj4dart",
-        "sha256": "ddcedc1f7876e62717de43ab3491e2829bdad0b028261805f94aa080967e5859",
+        "sha256": "148a8eca049d0138f17e5b7f86a8a3c7563e6bf081e7df96c085c0c48ab6c624",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "3.0.0"
+      "version": "3.0.1"
     },
     "protobuf": {
       "dependency": "transitive",

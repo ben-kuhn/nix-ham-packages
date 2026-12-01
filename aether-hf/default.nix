@@ -17,13 +17,13 @@
 }:
 
 let
-  version = "0.2.0-beta.178";
+  version = "0.2.0-beta.186";
 
   src = fetchFromGitHub {
     owner = "KK4ODA";
     repo = "aether-hf";
     tag = "v${version}";
-    hash = "sha256-SMpx+ZXXRC58HRIa+tCjx7JJaPDelgATIGDzCUnuTMA=";
+    hash = "sha256-Nkzio0A6fF8j1XWfHmvN2jwM/Y/cbQHx/CMh3TDDcjY=";
   };
 
   # The modem daemon, built on its own: this is what a headless gateway (and
@@ -35,7 +35,7 @@ let
 
     cargoRoot = "core";
     buildAndTestSubdir = "core";
-    cargoHash = "sha256-1n2YFvNTsqY+FpguWCJmb4xiRfMhK/NTATTHH8ykEp4=";
+    cargoHash = "sha256-YFKaFECXSGjyx/zX41Y5+0uBVZ3rxbaCmgo5HP7gdNs=";
     cargoBuildFlags = [ "-p" "aetherd" ];
 
     nativeBuildInputs = [ pkg-config ];
@@ -78,7 +78,7 @@ rustPlatform.buildRustPackage {
 
   cargoRoot = "app/src-tauri";
   buildAndTestSubdir = "app/src-tauri";
-  cargoHash = "sha256-033zCrZawB3E3wBQbJ3j9f+3L6EiV5T4VDQR4atIE0k=";
+  cargoHash = "sha256-POCod2W5bDV16b/5UcX3+IOfZXlg/0C9lGuA80zWvBk=";
 
   nativeBuildInputs = [
     cargo-tauri.hook

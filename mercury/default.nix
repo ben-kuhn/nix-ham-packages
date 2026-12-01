@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation rec {
   pname = "mercury-modem";
-  version = "1.9.25";
+  version = "1.9.26";
 
   src = fetchFromGitHub {
     owner = "Rhizomatica";
     repo = "mercury";
     rev = "v${version}";
-    sha256 = "057s093pb40xi6akq6v8piwq0j59gmqzvmrxnwy0336k6r8f5w0k";
+    sha256 = "0iab2r11av7605iswyn8zlrx1b9gdmh06j1z99m9jcf8caglaxph";
   };
 
   hardeningDisable = [ "all" ];

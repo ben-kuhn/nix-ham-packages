@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation rec {
   pname = "data2g";
-  version = "0.5.3";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "arodland";
     repo = "Data2G";
     rev = "v${version}";
-    hash = "sha256-jnrpgRAxm0+J9lnP/m28t0efdTJ3dvf7rTWXJ6rjzH0=";
+    hash = "sha256-LsqvGM9Qx9KwtZQtBvPRqpPSAE9GueZY098MaNcxoN8=";
   };
 
   # The project root has the Python reference; the native C++/Qt build with

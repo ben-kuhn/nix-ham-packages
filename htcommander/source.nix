@@ -28,17 +28,17 @@
 }:
 
 let
-  version = "0.2.0";
+  version = "0.2.1";
 
   src = fetchFromGitHub {
     owner = "Ylianst";
     repo = "HTCommander";
     tag = "v${version}";
-    hash = "sha256-SK1E+4mrp1ySQh7cbmJ84XjIceqnLqb/eHr2qoDCynA=";
+    hash = "sha256-0hPgpfABOKNsK3pdCH5tva+rzfBRo35wFIu4hHHfijY=";
   };
 
   # Upstream does not commit pubspec.lock; this was generated with Flutter
-  # 3.47.4 (Dart 3.13.3) from the v0.2.0 source tree.
+  # 3.47.4 (Dart 3.13.3) from the v0.2.1 source tree.
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
   # HTCommander uses SQLite, not SQLCipher.  nixpkgs' sqlite3 asset builder

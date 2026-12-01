@@ -876,7 +876,7 @@ The package adapts to the available nixpkgs Flutter:
 - On `nixpkgs-unstable` (Flutter 3.47+/Dart 3.13) it builds HTCommander from
   source using `flutter347` and the committed pub lock data.
 - On stable `nixpkgs` (Flutter 3.41/Dart 3.11) it installs the official
-  0.2.0 Linux x86-64 release bundle, because upstream requires Dart 3.12+.
+  0.2.1 Linux x86-64 release bundle, because upstream requires Dart 3.12+.
 
 Both builds include the hosted web UI.  The source build compiles it with a
 separate web-target Flutter derivation, since `buildFlutterApplication`'s
@@ -912,8 +912,9 @@ mercury-qt          # PySide6 GUI, connects to the backend
 Mercury reads `mercury.ini` from the current directory,
 `~/.config/mercury/mercury.ini`, or `/etc/mercury/mercury.ini`; command-line
 flags override it. Mercury 1.9.20–1.9.24 use a newer on-air architecture that
-does not interoperate with 1.9.19 or older, and 1.9.25 does not interoperate
-with any earlier version; upgrade both ends (gateways first) together. See
+does not interoperate with 1.9.19 or older, and 1.9.25 and newer do not
+interoperate with any earlier version; upgrade both ends (gateways first)
+together. See
 the [Mercury documentation](https://rhizomatica.github.io/mercury/) for the
 configuration file, modes, PTT backends and TCP interface. There is no NixOS
 module for Mercury; it is a desktop/CLI application.
@@ -1080,7 +1081,7 @@ Import them as `ax25` and `pe` respectively.
 - [qtsoundmodem](qtsoundmodem/INSTALL.md) — sound modem setup
 - [qttermtcp](qttermtcp/INSTALL.md) — terminal client
 - [tncd](https://tncd.dev) — AGWPE-to-KISS bridge
-- [xara](https://github.com/x0rro/xara) — VARA-compatible modem
+- [xara](https://anonymous.4open.science/r/xara-55B2) — XaraNext, VARA-compatible modem
 - [PAT](https://getpat.io/) — Winlink client
 - [Tuxlink](https://github.com/cameronzucker/tuxlink) — native Linux Winlink client
 - [VardeFM](https://github.com/notepid/vardeFM) — VARA FM-compatible FM modem

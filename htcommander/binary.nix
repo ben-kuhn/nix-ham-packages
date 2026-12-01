@@ -28,14 +28,14 @@
 
 stdenv.mkDerivation rec {
   pname = "htcommander";
-  version = "0.2.0";
+  version = "0.2.1";
 
   # Upstream ships a self-contained Linux bundle.  A source build needs a
   # newer Flutter/Dart (3.47.x / Dart 3.12+) than stable nixpkgs ships, and
   # upstream does not commit a pubspec.lock, so use the release here.
   src = fetchurl {
     url = "https://github.com/Ylianst/HTCommander/releases/download/v${version}/htcommander-linux-x64.tar.gz";
-    hash = "sha256-1UFvGTI61yaMvqvIoMMqZRMFM2GV47ZSLVN+LgO1GOQ=";
+    hash = "sha256-K5dpJlqPudna21+5a+T0p7d+yHkBKnSi6QMLmwS6b3Q=";
   };
 
   sourceRoot = ".";

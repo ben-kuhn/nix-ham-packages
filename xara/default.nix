@@ -14,6 +14,9 @@ rustPlatform.buildRustPackage rec {
   # modem at a VARA installation with --hf-keying-dir/--fm-keying-dir.
   version = "1.3.0";
 
+  # Upstream is the XaraNext anonymous repository.  x0rro's original
+  # github.com/x0rro/xara was discontinued in November 2026 and is no longer
+  # the source for this package.
   src = fetchzip {
     url = "https://anonymous.4open.science/api/repo/xara-55B2/zip";
     extension = "zip";
@@ -72,7 +75,7 @@ rustPlatform.buildRustPackage rec {
       from a local VARA installation with --hf-keying-dir and
       --fm-keying-dir (or the equivalent config-file options).
     '';
-    homepage = "https://github.com/x0rro/xara";
+    homepage = "https://anonymous.4open.science/r/xara-55B2";
     license = licenses.mit;
     maintainers = [ ];
     platforms = platforms.linux;
