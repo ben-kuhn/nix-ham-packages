@@ -6,6 +6,7 @@
 # - bpq-monitor: Web UI for BPQ node modem traffic and status
 # - cwdaemon: Morse code (CW) keying daemon (used by not1mm)
 # - data2g: Open-source HF data modem with a VARA-compatible TNC
+# - data2g-next: Data2G 1.0 beta (separate, not on-air compatible with 0.6)
 # - deviation-station: GNU Radio FM deviation instrument
 # - hams-local-relay: Hams.com Local Hardware Relay (proprietary, binary)
 # - htcommander: Bluetooth radio control/programming GUI
@@ -88,6 +89,9 @@ final: prev: {
 
   # Data2G - open-source HF data modem with a VARA-compatible TNC
   data2g = prev.callPackage ./data2g { };
+
+  # Data2G 1.0 beta - separate, not on-air compatible with the 0.6 line
+  data2g-next = prev.callPackage ./data2g-next { };
 
   # DeviationStation - GNU Radio FM deviation instrument
   deviation-station = prev.callPackage ./deviation-station { };

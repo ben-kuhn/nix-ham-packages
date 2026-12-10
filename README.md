@@ -13,6 +13,7 @@ available as `pkgs.<name>`.
 | `bpq-monitor` | Web UI for watching BPQ node modem traffic and status |
 | `cwdaemon` | Morse code (CW) keying daemon (UDP-controlled, used by Not1MM) |
 | `data2g` | Open-source HF data modem with a VARA-compatible TNC and KISS (Qt host + GUI) |
+| `data2g-next` | Data2G 1.0 beta — separate package (`data2g-next-*` tools), not on-air compatible with the 0.6 stable line |
 | `deviation-station` | GNU Radio FM deviation instrument for bench work, repeaters, and sound-card modem calibration |
 | `hams-local-relay` | Hams.com Local Hardware Relay (proprietary, pre-built; requires `allowUnfree`) |
 | `htcommander` | Bluetooth radio control/programming GUI (source on unstable, prebuilt bundle on stable) |
@@ -68,6 +69,7 @@ in
     bpq-monitor
     cwdaemon
     data2g
+    data2g-next
     deviation-station
     hams-local-relay
     htcommander
@@ -131,6 +133,7 @@ in
     bpq-monitor
     cwdaemon
     data2g
+    data2g-next
     deviation-station
     hams-local-relay
     htcommander
@@ -188,6 +191,7 @@ in
     bpq-monitor
     cwdaemon
     data2g
+    data2g-next
     deviation-station
     hams-local-relay
     htcommander

@@ -24,13 +24,13 @@
 
 buildGoModule rec {
   pname = "mercury-ui";
-  version = "1.9.26";
+  version = "1.9.28";
 
   src = fetchFromGitHub {
     owner = "Rhizomatica";
     repo = "mercury";
     rev = "v${version}";
-    hash = "sha256-8HZFn2LIMZlqSj9IA2BtL63QM/3Ieq5jAeZsFUIWS0U=";
+    hash = "sha256-uEaQJE5vSBv8rAbzK8QTXUMhlQ4SDUXNkU20Qh8JT2U=";
   };
 
   modRoot = "gui_interface/fyne-ui";
