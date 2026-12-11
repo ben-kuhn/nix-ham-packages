@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   openssl,
+  sqlite,
   rustfmt,
 }:
 
@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage rec {
 
   buildInputs = [
     openssl
+    sqlite
   ];
 
   cargoBuildFlags = [
