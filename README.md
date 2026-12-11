@@ -37,6 +37,7 @@ available as `pkgs.<name>`.
 | `tuxlink` | Linux-native Winlink client (Rust + Tauri; alpha, tracks upstream pre-releases) |
 | `vardefm` | VARA FM-compatible FM data modem (Rust) |
 | `voacapl` | VOACAP HF propagation prediction engine for Pat |
+| `wavelog` | Web-based amateur radio logging software (nixpkgs removed it in 26.11) |
 | `xara` | XaraNext 1.3 VARA-compatible HF/FM modem (registered speeds, 2027 keying directories, `xara-monitor`; includes a NixOS module) |
 
 `tuxlink` is currently `x86_64-linux` only. The other packages support the

@@ -31,6 +31,7 @@
 # - tuxlink: Native Linux Winlink client (Rust + Tauri, alpha)
 # - vardefm: VARA FM-compatible FM data modem
 # - voacapl: VOACAP HF propagation prediction engine
+# - wavelog: Web-based amateur radio logging software
 # - xara: VARA-compatible HF/FM software modem
 #
 # NixOS modules live next to their packages:
@@ -140,6 +141,9 @@ final: prev: {
 
   # voacapl - VOACAP HF propagation engine for Pat
   voacapl = prev.callPackage ./voacapl { };
+
+  # Wavelog - web-based amateur radio logging software
+  wavelog = prev.callPackage ./wavelog { };
 
   # xara - VARA-compatible HF/FM software modem
   xara = prev.callPackage ./xara { };
