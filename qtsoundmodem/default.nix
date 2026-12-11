@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  gcc14Stdenv,
   fetchFromGitHub,
   qt5,
   alsa-lib,
@@ -10,7 +11,8 @@
   makeDesktopItem,
 }:
 
-stdenv.mkDerivation rec {
+# GCC 16 rejects the old C++ constructs in this vendor tree; GCC 14 builds it.
+gcc14Stdenv.mkDerivation rec {
   pname = "qtsoundmodem";
   # Latest G8BPQ beta; the 0.76 tag points at 0.0.0.74 Beta 2, master is 0.0.0.76.
   version = "0.0.0.76";
