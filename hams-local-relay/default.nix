@@ -21,18 +21,18 @@
 # hams.com and is not licensed for redistribution.
 stdenv.mkDerivation rec {
   pname = "hams-local-relay";
-  version = "0.3.3";
+  version = "0.3.4";
 
   src =
     if stdenv.hostPlatform.isx86_64 then
       fetchurl {
         url = "https://hams.com/relay/apt/pool/main/h/${pname}/${pname}_${version}-1_amd64.deb";
-        hash = "sha256-LfNYy0+QY+JUVcweK5forUlGLdql8wotJwe9bCKV1es=";
+        hash = "sha256-VeFO/p3AwHIFqvu+Dxf0mz/sIYw16mRIsuFYPTW5fdc=";
       }
     else if stdenv.hostPlatform.isAarch64 then
       fetchurl {
         url = "https://hams.com/relay/apt/pool/main/h/${pname}/${pname}_${version}-1_arm64.deb";
-        hash = "sha256-ZuGIqOLHMOOEp8vMg97b89Jq77QUF2ePFTj+XX1sHD0=";
+        hash = "sha256-MWLmJwL+w/YaQYk7W+b+VE5kabiJxOSDISI2HHyp7ig=";
       }
     else
       throw "hams-local-relay: unsupported platform ${stdenv.hostPlatform.system}";
