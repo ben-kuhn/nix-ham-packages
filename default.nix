@@ -153,11 +153,4 @@ final: prev: {
 
   # Packet Browser Client - AGWPE client with web proxy interface
   packet-browser-client = prev.callPackage ./packet-browser-client { };
-
-  # ax25-tools 0.0.10-rc5 builds sethdlc, which includes <linux/hdlcdrv.h>.
-  # Linux 7.3 headers no longer install that UAPI header, so point the build
-  # at a vendored copy of the 6.18 header (GPL-2.0 WITH Linux-syscall-note).
-  ax25-tools = prev.ax25-tools.overrideAttrs (old: {
-    NIX_CFLAGS_COMPILE = (old.NIX_CFLAGS_COMPILE or "") + " -I${./ax25-tools/compat}";
-  });
 }
