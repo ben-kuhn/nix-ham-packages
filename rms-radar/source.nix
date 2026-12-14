@@ -2,6 +2,6 @@
 if src != null then src else fetchFromGitHub {
   owner = "ben-kuhn";
   repo = "rms-radar";
-  rev = "2940825d64bca0e5a013024d1650f7d39b1b2cfa";
-  hash = "sha256-eEmn06suy9uVRMbZZkqdRFFjGZmTbNGVOp7Pvd/njjc=";
+  rev = "e4a6d78a9429346c5952c8ee993cea4302f141da";
+  hash = "sha256-GJkyqU1D/GjxptIGHPHsIFd6gN8Z3hGlnJYsf+7Pohk=";
 }
