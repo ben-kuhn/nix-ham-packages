@@ -9,15 +9,16 @@
 #  APT/RPM repos serve the Go line since v2.0.0.)
 buildGoModule rec {
   pname = "tncd";
-  version = "unstable-2026-12-01";
+  version = "unstable-2026-12-17";
 
-  # tncd main, until the next release: carries the L2 REJ ordering fix and
-  # the outbound-activity idle fix (receive-only downloads).
+  # tncd main, until the next release: AX.25 v2.2 large frames and windows
+  # (PACLEN-aware TX pacing, per-port max_window up to 127 on mod-128, T1
+  # floor/ceiling fix, peer XID limits with a negotiation gate).
   src = fetchFromGitHub {
     owner = "ben-kuhn";
     repo = "tncd";
-    rev = "bd0c5537fa51ea768c7c6b365601d44593f435ef"; # main, until the next release
-    hash = "sha256-6TcXDuPyKqq6T60DLb8yTGRKRh0Nj3i72UiGDAhCjjo=";
+    rev = "09daa91e39709d3b95bf8b8556cad31cef243c92"; # main, until the next release
+    hash = "sha256-Oxa/5ji5wUxTPhYdFnRQb6L/SQlO5ftCwjDizfxsMyQ=";
   };
 
   # go.mod is unchanged since the tncd-go dev package; same vendorHash.
