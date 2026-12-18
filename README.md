@@ -814,6 +814,9 @@ have been heard for an hour. See
 0.19.1). It provides both a command line and a web UI, and is built with
 `libax25` support on Linux so AX.25 transports are available.
 
+The build substitutes a patched `wl2k-go` v1.0.2 carrying the AGWPE Port-field
+and short-read fixes until they are merged upstream.
+
 ```bash
 # Create the initial configuration, then edit the JSON it opens
 pat configure
