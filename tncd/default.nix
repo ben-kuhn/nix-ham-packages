@@ -9,16 +9,20 @@
 #  APT/RPM repos serve the Go line since v2.0.0.)
 buildGoModule rec {
   pname = "tncd";
-  version = "unstable-2026-12-17";
+  version = "unstable-2026-12-18";
 
   # tncd main, until the next release: AX.25 v2.2 large frames and windows
   # (PACLEN-aware TX pacing, per-port max_window up to 127 on mod-128, T1
-  # floor/ceiling fix, peer XID limits with a negotiation gate).
+  # floor/ceiling fix, peer XID limits with a negotiation gate), plus the
+  # incoming-connect robustness fixes from PR #4 and the modulo-fold follow-up:
+  # dedup SABM(E) retransmits (no double session, no deaf-peer session storm),
+  # reap setup-phase peers past N2, signal 'd' before 'C' on a DISC-less
+  # reconnect, and fold the send window when a fallback flips the modulo.
   src = fetchFromGitHub {
     owner = "ben-kuhn";
     repo = "tncd";
-    rev = "09daa91e39709d3b95bf8b8556cad31cef243c92"; # main, until the next release
-    hash = "sha256-Oxa/5ji5wUxTPhYdFnRQb6L/SQlO5ftCwjDizfxsMyQ=";
+    rev = "c5422b11af8c9e3e738318a44cce715d11f9d434"; # main, until the next release
+    hash = "sha256-MoaGMWSnracoyNW+K3QrK8IcAu075psR8HZqTvJ9MwU=";
   };
 
   # go.mod is unchanged since the tncd-go dev package; same vendorHash.
