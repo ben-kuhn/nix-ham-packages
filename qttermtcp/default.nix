@@ -9,7 +9,8 @@
 
 stdenv.mkDerivation rec {
   pname = "qttermtcp";
-  # Latest G8BPQ beta; the 0.81 tag points at 0.0.0.79, master is 0.0.0.81.
+  # Source fallback: the 0.81 tag points at 0.0.0.79, master is 0.0.0.81.
+  # Newer 0.0.0.83 beta binaries are used by binary.nix where available.
   version = "0.0.0.81";
 
   src = fetchFromGitHub {

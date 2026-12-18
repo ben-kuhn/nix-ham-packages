@@ -16,8 +16,8 @@ available as `pkgs.<name>`.
 | `data2g-next` | Data2G 1.0 beta — separate package (`data2g-next-*` tools), not on-air compatible with the 0.6 stable line |
 | `deviation-station` | GNU Radio FM deviation instrument for bench work, repeaters, and sound-card modem calibration |
 | `hams-local-relay` | Hams.com Local Hardware Relay (proprietary, pre-built; requires `allowUnfree`) |
-| `htcommander` | Bluetooth radio control/programming GUI (source on unstable, prebuilt bundle on stable) |
-| `ionhf` | Ion HF adaptive HF data modem (Rust/egui; alpha) |
+| `htcommander` | Bluetooth radio control/programming GUI (source build, with prebuilt release bundle fallback) |
+| `ionhf` | Ion HF adaptive HF data modem (Rust/egui; beta) |
 | `linbpq` | Linux BPQ Packet Radio Node (includes a NixOS module) |
 | `mercury-modem` | Mercury software-defined HF modem (CLI) |
 | `mercury-ui` | Mercury Fyne GUI with the modem engine embedded |
@@ -27,7 +27,7 @@ available as `pkgs.<name>`.
 | `paracon` | Packet radio terminal (AGWPE client) |
 | `packet-browser-client` | AX.25/AGWPE and VARA client with a local web proxy (includes a NixOS module) |
 | `packet-browser-server` | Web page fetcher using headless Firefox (includes a NixOS module) |
-| `pat` | Cross-platform Winlink client, updated to 1.0.1 (nixpkgs still ships 0.19.1) |
+| `pat` | Cross-platform Winlink client, updated to 1.1.0 (nixpkgs still ships 0.19.1) |
 | `pyham-ax25` | Python AX.25 packet encoding/decoding library |
 | `pyham-pe` | Python AGWPE client library |
 | `qtsoundmodem` | Qt-based sound modem for packet radio |
@@ -810,7 +810,7 @@ have been heard for an hour. See
 
 ## PAT (Winlink)
 
-`pat` is the Go Winlink client, packaged at 1.0.1 (upstream nixpkgs still has
+`pat` is the Go Winlink client, packaged at 1.1.0 (upstream nixpkgs still has
 0.19.1). It provides both a command line and a web UI, and is built with
 `libax25` support on Linux so AX.25 transports are available.
 
@@ -878,10 +878,11 @@ interface on Linux.
 
 The package adapts to the available nixpkgs Flutter:
 
-- On `nixpkgs-unstable` (Flutter 3.47+/Dart 3.13) it builds HTCommander from
-  source using `flutter347` and the committed pub lock data.
-- On stable `nixpkgs` (Flutter 3.41/Dart 3.11) it installs the official
-  0.2.1 Linux x86-64 release bundle, because upstream requires Dart 3.12+.
+- When nixpkgs provides `flutter347` (Flutter 3.47+/Dart 3.13), including
+  both our stable and unstable pins, it builds HTCommander 0.2.8 from source
+  using the committed pub lock data.
+- On older nixpkgs without `flutter347`, it installs the official 0.2.8 Linux
+  x86-64 release bundle instead.
 
 Both builds include the hosted web UI.  The source build compiles it with a
 separate web-target Flutter derivation, since `buildFlutterApplication`'s
@@ -963,7 +964,7 @@ Two Rust modems with VARA-style host interfaces (TCP 8300/8301):
   package to `services.udev.packages` to enable non-root PTT access. The user
   guide, radio notes and protocol description are in `share/doc/vardefm`.
 
-- **`ionhf`** — adaptive HF data modem (alpha) with an egui desktop interface.
+- **`ionhf`** — adaptive HF data modem (beta) with an egui desktop interface.
   It spans MFSK through 64QAM OFDM and presents a VARA-style port for Pat and
   Winlink Express, plus KISS broadcast groups on port 8100. Run it from the
   desktop menu or with `ionhf`; `ionhf --loopback` starts a simulated station

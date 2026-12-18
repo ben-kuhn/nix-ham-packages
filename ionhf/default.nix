@@ -19,17 +19,17 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "ionhf";
-  # Tracks main; upstream is still in the 0.1.0 alpha series.
-  version = "0.1.0-alpha.6-unstable-2026-12-10";
+  # Tracks main; upstream is still in the 0.1.0 beta series.
+  version = "0.1.0-beta.1";
 
   src = fetchFromGitHub {
     owner = "jesseforkum";
     repo = "ion-hf";
-    rev = "bfba06e64d0abee6a12254bff5fbd9a4b722bc69";
-    hash = "sha256-95mt1oVdYAnIfI4tnYsMq7O8mONl774WfHsIN4EYVcE=";
+    rev = "f063c1b64881f3649b461c533176a9c30ed0794e";
+    hash = "sha256-AwjFLkW77LFgsa/89TsqxWeOEkBBQfFcKCPKByjJBOo=";
   };
 
-  cargoHash = "sha256-eCwaLqXyWHeSLjvWx+15Ir0gIVarWkH1TZ/SfKYxwMU=";
+  cargoHash = "sha256-JWaoi50KHExQDrHwy+x+tAafI4WFFLRHnu067v7t2bs=";
 
   nativeBuildInputs = [
     pkg-config

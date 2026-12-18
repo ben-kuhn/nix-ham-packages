@@ -28,13 +28,13 @@
 }:
 
 let
-  version = "0.2.1";
+  version = "0.2.8";
 
   src = fetchFromGitHub {
     owner = "Ylianst";
     repo = "HTCommander";
     tag = "v${version}";
-    hash = "sha256-0hPgpfABOKNsK3pdCH5tva+rzfBRo35wFIu4hHHfijY=";
+    hash = "sha256-cBoTeCoG6M+1KD/fsdDxD3zlq8qQjhD7zqNjTLuUm6s=";
   };
 
   # Upstream does not commit pubspec.lock; this was generated with Flutter

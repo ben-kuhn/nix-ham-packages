@@ -10,16 +10,16 @@
 
 buildGoModule rec {
   pname = "pat";
-  version = "1.0.1";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "la5nta";
     repo = "pat";
     rev = "v${version}";
-    hash = "sha256-5pWah0l/JuSh6ZmqPOLXFGkFwzY3avmo2fjHf2N1O6U=";
+    hash = "sha256-ziD+cUZiq5ClkIwVUqgHPm7KxnM13nULTvbReB95Vl0=";
   };
 
-  vendorHash = "sha256-oyhPgo7wc0B27l6pQ24MDZLNmvH5cnEI1qOMgc2QpHA=";
+  vendorHash = "sha256-fnY0pdSmQFNRfszK8kHazwAPcUAwFaPAVA8ExiIBas8=";
 
   proxyVendor = true;
 

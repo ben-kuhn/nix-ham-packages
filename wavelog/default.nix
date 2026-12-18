@@ -13,13 +13,13 @@
 # lives here instead. Bump version/hash from upstream releases.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "wavelog";
-  version = "2.4.2";
+  version = "3.2.6";
 
   src = fetchFromGitHub {
     owner = "wavelog";
     repo = "wavelog";
     tag = finalAttrs.version;
-    hash = "sha256-qEGqAPRDXxO33CUfoIG1PjigEDhhCRTAvilrKZ1bvfI=";
+    hash = "sha256-ln5mgZ5UfXstR2bDtHhge02k8HeGbPfqNjvW1vIUdyg=";
   };
 
   installPhase = ''

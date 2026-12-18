@@ -11,16 +11,16 @@ rustPlatform.buildRustPackage rec {
   pname = "vardefm";
   # Tracks main: the latest tagged release (v0.3.3) is behind the current
   # protocol work on master.
-  version = "0.3.3-unstable-2026-12-10";
+  version = "0.3.3-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "notepid";
     repo = "vardeFM";
-    rev = "c00b98d5f2961d3ce3daf0f8911016d0d246f4b3";
-    hash = "sha256-PJyUU42Y8KmBXJmX4pAxCgfACu0T8Msso4CM94aXtd8=";
+    rev = "747c3191bab653b43bbe33da90ffc4441c74560f";
+    hash = "sha256-uzXSKB8pIkACD8OHzO2pH0EpW7RIodbLx0udWKd60Is=";
   };
 
-  cargoHash = "sha256-dpSqE9ft1ZI/p5VTwkRTI4mKmFGBf7rFky9boMpMSpQ=";
+  cargoHash = "sha256-xyWxkRDOMh/y2Q0Oi0xQRFuBoE6PvH2PCwSMqQrEG70=";
 
   nativeBuildInputs = [ pkg-config ];
 

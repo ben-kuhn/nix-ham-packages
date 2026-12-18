@@ -120,8 +120,15 @@ final: prev: {
   # QtSoundModem - Qt-based sound modem
   qtsoundmodem = prev.callPackage ./qtsoundmodem { };
 
-  # QtTermTCP - Qt Terminal TCP client for BPQ
-  qttermtcp = prev.callPackage ./qttermtcp { };
+  # QtTermTCP - Qt Terminal TCP client for BPQ.  Upstream's newest beta
+  # binaries (0.0.0.83) are ahead of the GitHub source (0.0.0.81), so use the
+  # published Linux binary on architectures that have one and build from
+  # source elsewhere.
+  qttermtcp =
+    if prev.stdenv.hostPlatform.isx86_64 || prev.stdenv.hostPlatform.isAarch64 then
+      prev.callPackage ./qttermtcp/binary.nix { }
+    else
+      prev.callPackage ./qttermtcp { };
 
   # tncd - AGWPE-to-KISS Translation Bridge (Go)
   tncd = prev.callPackage ./tncd { };
