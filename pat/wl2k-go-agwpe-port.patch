@@ -101,3 +101,190 @@ index fcdb1e2..7aadb20 100644
  func TestFrameDecode(t *testing.T) {
  	raw := []byte{
  		0x01, 0x00, 0x00, 0x00, 0x4D, 0x00, 0xCF, 0x00, 0x4C, 0x55, 0x37, 0x44, 0x49, 0x44, 0x2D, 0x34,
+diff --git a/transport/ax25/agwpe/demux.go b/transport/ax25/agwpe/demux.go
+index a3f7a36..c058da4 100644
+--- a/transport/ax25/agwpe/demux.go
++++ b/transport/ax25/agwpe/demux.go
+@@ -53,13 +53,15 @@ type demux struct {
+ 
+ 	mu     sync.Mutex
+ 	closed bool
++	done   chan struct{}
+ 	in     chan frame
+ }
+ 
+ func newDemux() *demux {
+ 	d := demux{
+-		in:       make(chan frame, 1),
++		in:       make(chan frame),
+ 		requests: make(chan framesReq),
++		done:     make(chan struct{}),
+ 	}
+ 	go d.run()
+ 	return &d
+@@ -100,67 +102,85 @@ func (d *demux) Close() error {
+ 	if d.closed {
+ 		return nil
+ 	}
+-	close(d.in)
+ 	d.closed = true
++	close(d.done)
+ 	return nil
+ }
+ 
+ func (d *demux) Enqueue(f frame) bool {
+ 	d.mu.Lock()
+-	defer d.mu.Unlock()
+ 	if d.closed {
++		d.mu.Unlock()
+ 		return false
+ 	}
++	d.mu.Unlock()
+ 	select {
+ 	case d.in <- f:
+-	default:
+-		debugf("port buffer full - dropping frame")
++		return true
++	case <-d.done:
++		return false
+ 	}
+-	return true
++}
++
++func closedFrameChan() <-chan frame {
++	c := make(chan frame)
++	close(c)
++	return c
+ }
+ 
+ func (d *demux) NextFrame(kinds ...kind) <-chan frame {
+ 	d.mu.Lock()
+-	defer d.mu.Unlock()
+ 	if d.closed {
+-		c := make(chan frame)
+-		close(c)
+-		return c
++		d.mu.Unlock()
++		return closedFrameChan()
+ 	}
+ 	req := newFramesReq(1, framesFilter{kinds: kinds})
+ 	req.once = true
+-	d.requests <- req
++	d.mu.Unlock()
++	select {
++	case d.requests <- req:
++	case <-d.done:
++		close(req.resp)
++	}
+ 	return req.resp
+ }
+ 
+ func (d *demux) Frames(bufSize int, filter framesFilter) (filtered <-chan frame, cancel func()) {
+ 	d.mu.Lock()
+-	defer d.mu.Unlock()
+ 	if d.closed {
+-		return nil, func() {}
++		d.mu.Unlock()
++		return closedFrameChan(), func() {}
+ 	}
+ 	req := newFramesReq(bufSize, filter)
+ 	req.once = false
+-	d.requests <- req
+-	return req.resp, req.Cancel
++	d.mu.Unlock()
++	select {
++	case d.requests <- req:
++		return req.resp, req.Cancel
++	case <-d.done:
++		close(req.resp)
++		return req.resp, req.Cancel
++	}
+ }
+ 
+ func (d *demux) run() {
+ 	defer debugf("demux exited")
+ 	var clients []framesReq
++	defer func() {
++		if len(clients) > 0 {
++			debugf("demux closing (%d clients)...", len(clients))
++			for _, c := range clients {
++				close(c.resp)
++			}
++		}
++	}()
+ 	for {
+ 		select {
++		case <-d.done:
++			return
+ 		case c := <-d.requests:
+ 			clients = append(clients, c)
+-		case f, ok := <-d.in:
+-			if !ok {
+-				debugf("demux closing (%d clients)...", len(clients))
+-				for _, c := range clients {
+-					close(c.resp)
+-				}
+-				clients = nil
+-				return
+-			}
++		case f := <-d.in:
+ 			// Match against active clients
+ 			for i := 0; i < len(clients); i++ {
+ 				c := clients[i]
+@@ -173,6 +193,8 @@ func (d *demux) run() {
+ 						continue
+ 					}
+ 				case <-c.done:
++				case <-d.done:
++					return
+ 				}
+ 				close(c.resp)
+ 				clients = append(clients[:i], clients[i+1:]...)
+diff --git a/transport/ax25/agwpe/demux_test.go b/transport/ax25/agwpe/demux_test.go
+new file mode 100644
+index 0000000..b728223
+--- /dev/null
++++ b/transport/ax25/agwpe/demux_test.go
+@@ -0,0 +1,42 @@
++package agwpe
++
++import (
++	"fmt"
++	"testing"
++	"time"
++)
++
++func TestDemuxDoesNotDropBurst(t *testing.T) {
++	d := newDemux()
++	defer d.Close()
++	frames, cancel := d.Frames(10, framesFilter{kinds: []kind{kindConnectedData}})
++	defer cancel()
++	const n = 100
++	done := make(chan struct{})
++	go func() {
++		defer close(done)
++		for i := 0; i < n; i++ {
++			payload := []byte(fmt.Sprintf("frame-%03d", i))
++			f := connectedDataFrame(0, "A", "B", payload)
++			if !d.Enqueue(f) {
++				t.Errorf("enqueue %d failed", i)
++				return
++			}
++		}
++	}()
++	for i := 0; i < n; i++ {
++		select {
++		case f, ok := <-frames:
++			if !ok {
++				t.Fatalf("frames closed after %d", i)
++			}
++			want := fmt.Sprintf("frame-%03d", i)
++			if string(f.Data) != want {
++				t.Fatalf("frame %d = %q, want %q", i, f.Data, want)
++			}
++		case <-time.After(2 * time.Second):
++			t.Fatalf("timeout at frame %d (dropped burst)", i)
++		}
++	}
++	<-done
++}

@@ -7,8 +7,9 @@
   libax25,
   installShellFiles,
   # Pat 1.1.0 pins wl2k-go v1.0.2, which still lacks the AGWPE Port fixes
-  # and full-read handling from our fork (ben-kuhn/wl2k-go 2caa00d).
-  # Use a patched v1.0.2 tree until upstream merges it.
+  # and full-read handling from our fork (ben-kuhn/wl2k-go 2caa00d), and
+  # whose AGWPE demux silently drops frames under bursts instead of applying
+  # backpressure. Use a patched v1.0.2 tree until upstream merges it.
   wl2k-go-src ? applyPatches {
     name = "wl2k-go-1.0.2-patched";
     src = fetchFromGitHub {
