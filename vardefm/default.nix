@@ -11,13 +11,13 @@ rustPlatform.buildRustPackage rec {
   pname = "vardefm";
   # Tracks main: the latest tagged release (v0.3.3) is behind the current
   # protocol work on master.
-  version = "0.3.3-unstable-2026-12-15";
+  version = "0.3.3-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "notepid";
     repo = "vardeFM";
-    rev = "747c3191bab653b43bbe33da90ffc4441c74560f";
-    hash = "sha256-uzXSKB8pIkACD8OHzO2pH0EpW7RIodbLx0udWKd60Is=";
+    rev = "4226f1688fe0a77a2ad2a527f4fb5655e144d327";
+    hash = "sha256-8oeGi/SEg1DuW/aJfrFBXPhMt8MtFlBfjfEii1C4PMo=";
   };
 
   cargoHash = "sha256-xyWxkRDOMh/y2Q0Oi0xQRFuBoE6PvH2PCwSMqQrEG70=";

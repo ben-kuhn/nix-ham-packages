@@ -10,12 +10,12 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "not1mm";
-  version = "26.12.17";
+  version = "26.12.22";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-rVlfwMRKRYnUG5tleU92yNjd89qv8zuTvGn+vdygRP8=";
+    hash = "sha256-zYkDdA+6HAQyyvoPEXnK8l8ZwiuJ/aI2m/IFecfmOQU=";
   };
 
   build-system = [ python3Packages.setuptools ];

@@ -17,13 +17,23 @@
 }:
 
 let
-  version = "0.3.0-beta.11";
+  version = "0.3.0-beta.23";
 
   src = fetchFromGitHub {
     owner = "KK4ODA";
     repo = "aether-hf";
     tag = "v${version}";
-    hash = "sha256-ZzCUQcua5EvEZD+KxpZ4eafxFUY3MIG2N196zMNRbMU=";
+    hash = "sha256-VIauVPvoRrc5sdUbKY68o8hUFZGin5HMBhkFCKdqrUU=";
+  };
+
+  # aetherd's radiopost dependency include_str!s the RadioPost repo's
+  # top-level forms/ directory via ../../../forms; cargo vendor flattens that
+  # git crate, so supply the forms from the pinned RadioPost checkout.
+  radiopostSrc = fetchFromGitHub {
+    owner = "KK4ODA";
+    repo = "RadioPost";
+    rev = "91ebf1a7367d0142bc90c14a0a73c7886ef11000";
+    hash = "sha256-pSZP2KSzDH8JI7bf5hvzSqgRiMKdcPgNXiaLVvPB4Ms=";
   };
 
   # The modem daemon, built on its own: this is what a headless gateway (and
@@ -35,8 +45,13 @@ let
 
     cargoRoot = "core";
     buildAndTestSubdir = "core";
-    cargoHash = "sha256-lY7ZjILQiH3RnHyx1e4euGXWztwSkDpRvc86Kf5O6Hw=";
+    cargoHash = "sha256-hBpqrH5ab//kig+O9eU81DxVK4WjdmgFbbu3rsTwSKM=";
     cargoBuildFlags = [ "-p" "aetherd" ];
+
+    preBuild = ''
+      vendor_root="$TMPDIR/$(stripHash "$cargoDeps")"
+      cp -r ${radiopostSrc}/forms "$vendor_root/forms"
+    '';
 
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [
@@ -78,7 +93,7 @@ rustPlatform.buildRustPackage {
 
   cargoRoot = "app/src-tauri";
   buildAndTestSubdir = "app/src-tauri";
-  cargoHash = "sha256-EOtmxuEVpveF2sGXPf2H16uHkFW4oFHP+3QNm8EjkKU=";
+  cargoHash = "sha256-wVVNXYb3gvZCkwgwY4CuKbGMBlPCj5RzkVkwwXLqCEc=";
 
   nativeBuildInputs = [
     cargo-tauri.hook

@@ -882,9 +882,9 @@ interface on Linux.
 The package adapts to the available nixpkgs Flutter:
 
 - When nixpkgs provides `flutter347` (Flutter 3.47+/Dart 3.13), including
-  both our stable and unstable pins, it builds HTCommander 0.2.8 from source
+  both our stable and unstable pins, it builds HTCommander 0.2.12 from source
   using the committed pub lock data.
-- On older nixpkgs without `flutter347`, it installs the official 0.2.8 Linux
+- On older nixpkgs without `flutter347`, it installs the official 0.2.12 Linux
   x86-64 release bundle instead.
 
 Both builds include the hosted web UI.  The source build compiles it with a

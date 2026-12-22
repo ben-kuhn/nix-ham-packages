@@ -14,14 +14,14 @@
 stdenv.mkDerivation rec {
   pname = "linbpq";
   # Latest G8BPQ beta.  The tags use mixed date/version names and are behind
-  # master: tag 26.1 is 6.0.25.41, while master is 6.0.26.1.
-  version = "6.0.26.1";
+  # master: tag 26.1 is 6.0.25.41, while master is 6.0.26.7.
+  version = "6.0.26.7";
 
   src = fetchFromGitHub {
     owner = "g8bpq";
     repo = "linbpq";
-    rev = "228047d76f410e13a564fb00787516f69b96ff44";
-    sha256 = "18xhn056hj9xl4bziqhgifs4pdkm6y53dkgrz5vaqvhlw4chx3xg";
+    rev = "5d36d40828ec3a4f023cc467b0d9409c866f428d";
+    hash = "sha256-NR+Ht+TypIKj3NgaB5+pCG+4UINLIKwtZQ/93UhXJwo=";
   };
 
   buildInputs = [

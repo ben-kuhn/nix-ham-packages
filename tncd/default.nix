@@ -21,8 +21,8 @@ buildGoModule rec {
   src = fetchFromGitHub {
     owner = "ben-kuhn";
     repo = "tncd";
-    rev = "c5422b11af8c9e3e738318a44cce715d11f9d434"; # main, until the next release
-    hash = "sha256-MoaGMWSnracoyNW+K3QrK8IcAu075psR8HZqTvJ9MwU=";
+    rev = "56d308b2678c174eb26e26280f848a7f92767987"; # main, until the next release
+    hash = "sha256-kSDnGRO1IcCNYmLI9Wmlm6WoFWNQQbmrqVBD2PiuoJw=";
   };
 
   # go.mod is unchanged since the tncd-go dev package; same vendorHash.
