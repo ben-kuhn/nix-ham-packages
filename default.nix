@@ -3,6 +3,7 @@
 # This overlay provides several amateur radio related packages:
 # - aether-hf: Aether HF open-source HF modem (desktop shell + aetherd)
 # - aetherd: headless Aether HF modem daemon
+# - ardop2: ARDOP2 HF headless TNC (ARDOP Burst field-test release)
 # - bpq-monitor: Web UI for BPQ node modem traffic and status
 # - cwdaemon: Morse code (CW) keying daemon (used by not1mm)
 # - data2g: Open-source HF data modem with a VARA-compatible TNC
@@ -44,6 +45,9 @@ final: prev: {
   # Aether HF - open-source HF data modem (desktop shell and daemon)
   aether-hf = prev.callPackage ./aether-hf { };
   aetherd = final.aether-hf.passthru.aetherd;
+
+  # ARDOP2 HF - headless ARDOP Burst / ARDOP_Win 1.9-compatible TNC
+  ardop2 = prev.callPackage ./ardop2 { };
 
   # BPQ Monitor - web UI for BPQ node modem traffic and status
   bpq-monitor = prev.callPackage ./bpq-monitor { };

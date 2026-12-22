@@ -10,6 +10,7 @@ available as `pkgs.<name>`.
 |---------|-------------|
 | `aether-hf` | Aether HF open-source HF data modem (desktop panel + daemon) |
 | `aetherd` | Headless Aether HF modem daemon for gateways and unattended stations |
+| `ardop2` | ARDOP2 HF headless TNC (prebuilt x86_64/aarch64 field-test release; requires `allowUnfree`) |
 | `bpq-monitor` | Web UI for watching BPQ node modem traffic and status |
 | `cwdaemon` | Morse code (CW) keying daemon (UDP-controlled, used by Not1MM) |
 | `data2g` | Open-source HF data modem with a VARA-compatible TNC and KISS (Qt host + GUI) |
@@ -854,6 +855,17 @@ read-only; Pat runs `voacapl` with a temporary `--run-dir`, so no writable
 copy in `$HOME` is needed.
 
 ---
+
+## ARDOP2 HF
+
+`ardop2` packages the official headless Linux bundle of ARDOP2 HF
+(`2.0.0-field-test.614`), the ARDOP Burst / ARDOP_Win 1.9-compatible TNC
+(`ardop2-tnc`).  It presents the ARDOP_Win host interface on
+`127.0.0.1:8515`/`8516` for Pat and other Winlink clients.  The bundle is
+prebuilt and licensed under the PolyForm Noncommercial License 1.0.0, so
+`allowUnfree` is required.  Its systemd user unit is installed under
+`share/ardop2/systemd/`; see `ardop2-tnc --help` and `--list-devices` for
+the sound-card and PTT options.
 
 ## Tuxlink (Winlink)
 
