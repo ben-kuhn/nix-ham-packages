@@ -3,6 +3,8 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
+  alsa-lib,
+  libpulseaudio,
   ardop2,
 }:
 
@@ -48,7 +50,16 @@ stdenv.mkDerivation {
 
   buildInputs = [
     ardop2
+    alsa-lib
+    libpulseaudio
     stdenv.cc.cc.lib
+  ];
+
+  # The binary dlopens the ALSA and PulseAudio backends rather than linking
+  # them, so autoPatchelf can't discover them from DT_NEEDED alone.
+  runtimeDependencies = [
+    alsa-lib
+    libpulseaudio
   ];
 
   dontBuild = true;

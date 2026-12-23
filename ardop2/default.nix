@@ -3,6 +3,8 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
+  alsa-lib,
+  libpulseaudio,
 }:
 
 # ARDOP2 HF — ARDOP Burst / ARDOP_Win 1.9-compatible headless TNC.
@@ -43,7 +45,18 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [ autoPatchelfHook ];
 
-  buildInputs = [ stdenv.cc.cc.lib ];
+  buildInputs = [
+    alsa-lib
+    libpulseaudio
+    stdenv.cc.cc.lib
+  ];
+
+  # The binary dlopens the ALSA and PulseAudio backends rather than linking
+  # them, so autoPatchelf can't discover them from DT_NEEDED alone.
+  runtimeDependencies = [
+    alsa-lib
+    libpulseaudio
+  ];
 
   dontBuild = true;
   dontConfigure = true;
