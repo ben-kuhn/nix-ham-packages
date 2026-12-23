@@ -9,16 +9,16 @@
 # ARSFI publishes prebuilt Linux bundles and has not published the ARDOP2
 # application source yet, so this packages the official headless tarball.
 let
-  version = "2.0.0-field-test.614";
+  version = "2.0.0-field-test.615";
 
   sources = {
     x86_64-linux = {
       url = "https://downloads.winlink.org/User%20Programs/ARDOP/ardop2-hf-${version}-Linux-x86_64.tar.gz";
-      hash = "sha256-XSPxi8ZYGrlOkK9GHutzDL6/mpL9SeutH5OvMsk46J0=";
+      hash = "sha256-zKtLhvDeyBKZa8h7AR8iuf0a8vmH5QzJTD1A/YfBbLw=";
     };
     aarch64-linux = {
       url = "https://downloads.winlink.org/User%20Programs/ARDOP/ardop2-hf-${version}-Linux-aarch64.tar.gz";
-      hash = "sha256-IXgusOx97T2HM2PQui9lCGpRuH6qJ/fsf0GNw1gmWF4=";
+      hash = "sha256-XYh9R+OOVqKGS1+QiQXhjjLm+fh4hsHn/PmLVAOlH40=";
     };
   };
 

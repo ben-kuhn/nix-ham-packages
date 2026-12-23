@@ -11,6 +11,7 @@ available as `pkgs.<name>`.
 | `aether-hf` | Aether HF open-source HF data modem (desktop panel + daemon) |
 | `aetherd` | Headless Aether HF modem daemon for gateways and unattended stations |
 | `ardop2` | ARDOP2 HF headless TNC (prebuilt x86_64/aarch64 field-test release; requires `allowUnfree`) |
+| `ardop2-fm` | ARDOP2 FM headless TNC for VHF/UHF (prebuilt x86_64/aarch64 field-test release; requires `allowUnfree`) |
 | `bpq-monitor` | Web UI for watching BPQ node modem traffic and status |
 | `cwdaemon` | Morse code (CW) keying daemon (UDP-controlled, used by Not1MM) |
 | `data2g` | Open-source HF data modem with a VARA-compatible TNC and KISS (Qt host + GUI) |
@@ -856,16 +857,19 @@ copy in `$HOME` is needed.
 
 ---
 
-## ARDOP2 HF
+## ARDOP2 HF and FM
 
 `ardop2` packages the official headless Linux bundle of ARDOP2 HF
-(`2.0.0-field-test.614`), the ARDOP Burst / ARDOP_Win 1.9-compatible TNC
-(`ardop2-tnc`).  It presents the ARDOP_Win host interface on
-`127.0.0.1:8515`/`8516` for Pat and other Winlink clients.  The bundle is
-prebuilt and licensed under the PolyForm Noncommercial License 1.0.0, so
-`allowUnfree` is required.  Its systemd user unit is installed under
-`share/ardop2/systemd/`; see `ardop2-tnc --help` and `--list-devices` for
-the sound-card and PTT options.
+(`2.0.0-field-test.615`), the ARDOP Burst / ARDOP_Win 1.9-compatible HF TNC
+(`ardop2-tnc`, `127.0.0.1:8515`/`8516`).  `ardop2-fm` packages ARDOP2 FM
+(`ardop2fm-tnc`, `127.0.0.1:8517`/`8518`) for VHF/UHF FM radios.  Both can
+be installed and run side by side; they present the ARDOP_Win host
+interface for Pat and other Winlink clients.  The bundles are prebuilt and
+licensed under the PolyForm Noncommercial License 1.0.0, so `allowUnfree`
+is required.  Their systemd user units are under `share/ardop2/systemd/`;
+see `ardop2-tnc --help`, `ardop2fm-tnc --help`, and `--list-devices` for
+sound-card and PTT options.  `ardop2-fm` shares the HF bundle's identical
+LDPC library and udev rule so the packages coexist in one profile.
 
 ## Tuxlink (Winlink)
 
