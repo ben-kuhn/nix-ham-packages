@@ -22,7 +22,7 @@ let
 in
 buildGoModule rec {
   pname = "rms-radar";
-  version = "1.0.18";
+  version = "1.0.19";
 
   src = source;
 
